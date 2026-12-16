@@ -7,7 +7,7 @@
   <title>Sussex Spin Co. by Amelia's Amusements | Sussex, Wantage &amp; East Main Route</title>
   <meta
     name="description"
-    content="Sussex Spin Co. by Amelia's Amusements in Sussex, Wantage & East Main, NJ: 25¢ Gumball Flavor Trail & Parent Drops, 50¢ capsules for the whole family, interactive route map, and quests."
+    content="Sussex Spin Co. by Amelia's Amusements in Sussex, Wantage & East Main, NJ: 25¢ Gumball Flavor Trail & Parent Drops, 50¢ capsules from kids to the whole family, interactive route map, stone-fountain walk, and quests."
   />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2314110f'/%3E%3Cpath d='M9 27 32 8l23 19' fill='none' stroke='%23c93b2b' stroke-width='6'/%3E%3Cpath d='M15 25h34v29H15z' fill='%231e1916' stroke='%23f5b727' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='34' r='12' fill='%2314110f' stroke='%23f5b727' stroke-width='2.5'/%3E%3Ccircle cx='27' cy='31' r='3.2' fill='%23c93b2b'/%3E%3Ccircle cx='35' cy='29' r='3' fill='%23f7f1e3'/%3E%3Ccircle cx='37' cy='37' r='3.4' fill='%232e6f4e'/%3E%3Ccircle cx='28' cy='39' r='2.8' fill='%23f5b727'/%3E%3Cpath d='M25 48h14v6H25z' fill='%23c93b2b' stroke='%23f5b727' stroke-width='2'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -22,7 +22,7 @@
         "@type": "LocalBusiness",
         "@id": "https://mattmedia91.github.io/Amelias-Amusements-/#business",
         "name": "Sussex Spin Co. by Amelia's Amusements",
-        "description": "Country arcade route in Sussex, Wantage & East Main, NJ with 25¢ Gumball Flavor Trail & Parent Drops and 50¢ capsules for the whole family.",
+        "description": "Country arcade route in Sussex, Wantage & East Main, NJ with 25¢ Gumball Flavor Trail & Parent Drops, 50¢ capsules built from kids to the whole family, and a self-guided historic building & stone-fountain route.",
         "areaServed": ["Sussex, NJ", "Wantage, NJ", "East Main, NJ"]
       },
       {
@@ -50,6 +50,8 @@
       --red-dark: #8f2920;
       --amber: #f5b727;
       --pine: #2e6f4e;
+      --rose: #d99b9b;
+      --slate: #7c98b3;
       --cream: #f7f1e3;
       --muted: #b8ab99;
       --line: #4a3c31;
@@ -68,7 +70,7 @@
     h1, h2, h3, .btn, .pill-btn, .check-pill, .marquee-track span, .map-chip {
       font-family: "Bricolage Grotesque", sans-serif;
     }
-    .mono, .eyebrow, .price-tag, .stop-addr, footer, .map-addr-bar {
+    .mono, .eyebrow, .price-tag, .stop-addr, footer, .map-addr-bar, .guide-badge {
       font-family: "DM Mono", monospace;
     }
     a { color: var(--amber); }
@@ -251,7 +253,7 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      filter: saturate(0.9) brightness(0.88);
+      filter: saturate(0.92) brightness(0.9);
     }
     .coin {
       position: absolute;
@@ -320,7 +322,7 @@
     }
     .sec-sub { color: var(--muted); font-size: 12px; }
 
-    /* Upgraded Map Box */
+    /* Interactive Route Map */
     .map-box {
       padding: 12px;
       background: var(--surface);
@@ -427,7 +429,7 @@
       gap: 8px;
     }
     .card.family-card { border-top-color: var(--pine); }
-    .card.parent-card { border-top-color: var(--red); }
+    .card.parent-card { border-top-color: var(--rose); }
     .card h3 { margin: 0; font-size: 17px; color: var(--cream); }
     .card p { margin: 0; color: var(--muted); font-size: 13px; }
     .price-tag {
@@ -539,7 +541,7 @@
     .stop-body p { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
     .btn-row { display: flex; flex-wrap: wrap; gap: 7px; }
 
-    /* Dedicated Landing Guide View (?guide=) */
+    /* Distinct Vibe-Tailored Landing Guide View (?guide=) */
     .guide-panel { display: none; padding: 24px 0 36px; }
     .guide-panel.active { display: block; }
     .guide-card {
@@ -548,8 +550,72 @@
       box-shadow: 10px 10px 0 #0d0b0a;
       overflow: hidden;
     }
-    .guide-img { max-height: 280px; border-bottom: 1px solid var(--line); }
-    .guide-body { padding: 20px; }
+    .guide-card.vibe-tavern {
+      background: linear-gradient(180deg, #251912 0%, #19120e 100%);
+      border-color: var(--amber);
+    }
+    .guide-card.vibe-saloon {
+      background: linear-gradient(180deg, #1b2822 0%, #161412 100%);
+      border-color: #5ca47e;
+    }
+    .guide-card.vibe-pizzeria {
+      background: linear-gradient(180deg, #271a18 0%, #191311 100%);
+      border-color: var(--rose);
+    }
+    .guide-card.vibe-barber {
+      background: linear-gradient(180deg, #1b222a 0%, #151311 100%);
+      border-color: var(--slate);
+    }
+    .guide-card.vibe-road {
+      background: linear-gradient(180deg, #261e16 0%, #171310 100%);
+      border-color: var(--amber);
+    }
+    .guide-card.vibe-laundry {
+      background: linear-gradient(180deg, #1c2429 0%, #151311 100%);
+      border-color: #82b1c9;
+    }
+    .guide-img { max-height: 290px; border-bottom: 1px solid var(--line); }
+    .guide-body { padding: 22px; }
+    .guide-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+      margin: 16px 0 18px;
+    }
+    .guide-box {
+      background: rgba(20, 17, 15, 0.65);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--amber);
+      padding: 14px 16px;
+    }
+    .guide-box.fountain-box {
+      border-left-color: var(--slate);
+    }
+    .guide-box h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      color: var(--amber);
+    }
+    .guide-box.fountain-box h3 {
+      color: #a9c6e0;
+    }
+    .guide-box p {
+      margin: 0 0 8px;
+      font-size: 13.5px;
+      color: #dfd4c4;
+    }
+    .guide-box p:last-child { margin-bottom: 0; }
+    .guide-badge {
+      display: inline-block;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 3px 8px;
+      background: var(--alt);
+      border: 1px solid var(--line);
+      color: var(--cream);
+      margin-bottom: 8px;
+    }
 
     /* Host Strip */
     .host-box {
@@ -591,7 +657,6 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
       gap: 10px;
       margin-bottom: 10px;
     }
@@ -612,7 +677,7 @@
     }
 
     @media (max-width: 820px) {
-      .hero, .quest-grid { grid-template-columns: 1fr; }
+      .hero, .quest-grid, .guide-grid { grid-template-columns: 1fr; }
       .coin.c25 { left: -10px; }
       .coin.c50 { right: -10px; }
     }
@@ -657,7 +722,7 @@
         <div class="marquee-track">
           <span><a href="#collections-sec">25¢ GUMBALL FLAVOR TRAIL</a></span>
           <i>★</i>
-          <span><a href="#collections-sec">50¢ CAPSULES · WHOLE FAMILY</a></span>
+          <span><a href="#collections-sec">50¢ CAPSULES · KIDS TO THE WHOLE FAMILY</a></span>
           <i>★</i>
           <span><a href="#collections-sec">25¢ BAR &amp; PARENT SPINS</a></span>
           <i>★</i>
@@ -678,15 +743,15 @@
 
         <section class="hero">
           <div>
-            <span class="eyebrow">● Country Arcade &amp; Gumball Route · Sussex, Wantage &amp; East Main, NJ</span>
+            <span class="eyebrow">● Country Arcade, Stone-Fountain Walk &amp; Gumball Route · Sussex, Wantage &amp; East Main, NJ</span>
             <h1>Sussex Spin Co. <span>by Amelia's Amusements</span></h1>
             <p class="lead">
-              <strong>25¢</strong> gumballs &amp; bar/parent spins and <strong>50¢</strong> capsules across Sussex, Wantage &amp; East Main—made for everyone from <strong>little spinners to the whole family</strong>.
+              <strong>25¢</strong> gumballs &amp; bar/parent spins and <strong>50¢</strong> capsules across Sussex, Wantage &amp; East Main—made for everyone from <strong>kids to the whole family</strong> as you stroll past Sussex Borough's historic buildings and stone fountains.
             </p>
             <div class="actions">
               <a class="btn" href="#collections-sec">Browse Collections</a>
               <a class="btn ghost" href="#find-stand-sec">Find a Stand</a>
-              <button type="button" class="btn pine sm" id="mobile-preview-btn">Preview</button>
+              <button type="button" class="btn pine sm" id="mobile-preview-btn">Preview HTML</button>
             </div>
           </div>
 
@@ -710,11 +775,11 @@
           </div>
         </section>
 
-        <!-- 1. Upgraded Interactive Route Map -->
+        <!-- 1. Interactive Route Map -->
         <section id="route-map-sec">
           <div class="sec-head">
             <h2>Route Map</h2>
-            <span class="sec-sub">6 stops with addresses &amp; Google Maps links across Sussex, Wantage &amp; East Main</span>
+            <span class="sec-sub">6 stops with addresses, self-guided stop pages &amp; Google Maps links across Sussex, Wantage &amp; East Main</span>
           </div>
           <div class="map-box">
             <div class="map-toolbar" id="map-stop-toolbar" role="group" aria-label="Jump to stop address on map"></div>
@@ -723,15 +788,15 @@
           </div>
         </section>
 
-        <!-- 2. Consolidated Collections Tab (Little Spinners, Whole Family, Parents) -->
+        <!-- 2. Consolidated Collections Tab (Kids, Whole Family, Parents) -->
         <section id="collections-sec">
           <div class="sec-head">
             <h2>All Collections</h2>
-            <span class="sec-sub">25¢ Gumballs &amp; Parent Spins · 50¢ Capsules · Whole Family</span>
+            <span class="sec-sub">25¢ Gumballs &amp; Parent Spins · 50¢ Capsules · Kids to Whole Family</span>
           </div>
-          <div class="filter-row" role="tablist" aria-label="Filter collections by group">
+          <div class="filter-row" role="tablist" aria-label="Filter collections by audience">
             <button type="button" class="pill-btn active" data-audience="all">All</button>
-            <button type="button" class="pill-btn" data-audience="spinners">Little Spinners</button>
+            <button type="button" class="pill-btn" data-audience="kids">Kids</button>
             <button type="button" class="pill-btn" data-audience="family">Whole Family</button>
             <button type="button" class="pill-btn" data-audience="parents">Parents</button>
           </div>
@@ -764,7 +829,7 @@
         <section id="find-stand-sec">
           <div class="sec-head">
             <h2>Find a Stand</h2>
-            <span class="sec-sub">Stop landing pages &amp; Google Maps links</span>
+            <span class="sec-sub">Stop landing pages, historic walk notes &amp; Google Maps links</span>
           </div>
           <div class="stops-grid" id="stops-list"></div>
         </section>
@@ -787,10 +852,7 @@
       <div class="modal-box">
         <div class="modal-head">
           <strong id="preview-title" style="font-family:'Bricolage Grotesque',sans-serif;color:var(--amber);">Live HTML Preview</strong>
-          <div class="btn-row">
-            <button type="button" class="btn pine sm" id="preview-tab-btn">Open in New Tab ↗</button>
-            <button type="button" class="btn ghost sm" id="preview-close-btn">Close</button>
-          </div>
+          <button type="button" class="btn ghost sm" id="preview-close-btn">Close</button>
         </div>
         <iframe id="preview-frame" class="preview-frame" title="Sussex Spin Co. Preview"></iframe>
       </div>
@@ -812,9 +874,13 @@
         name: "Early American Tavern",
         address: "9 Main St, Sussex, NJ 07461",
         zone: "Main St Walk",
+        vibeClass: "vibe-tavern",
+        vibeTag: "Historic Stagecoach Tavern & Local Eatery",
         coords: [41.2068, -74.6075],
         img: "6305.png",
         summary: "25¢ Gumball Flavor Trail · 50¢ Barn Buddy Spins · 25¢ Parent Drops",
+        buildingStory: "Set inside one of Sussex Borough's classic older Main Street buildings with warm wooded dining rooms and comfort food hospitality, Early American Tavern feels like a self-guided natural history tour—from vintage town memorabilia on the walls to its lively family game corner.",
+        fountainNote: "Opens the south-end Main Street walk right near Sussex Borough's historic stone fountains—grab a 25¢ dye-free gumball or 50¢ Barn Buddy spin before strolling uphill past the fountains and storefronts.",
         mapsUrl: "https://www.google.com/maps/search/?api=1&query=Early+American+Tavern+9+Main+St+Sussex+NJ+07461"
       },
       {
@@ -823,9 +889,13 @@
         name: "The Sussex Saloon",
         address: "15-17 Main St, Sussex, NJ 07461",
         zone: "Main St Walk",
+        vibeClass: "vibe-saloon",
+        vibeTag: "Billiard Hall & Classic Main St Saloon",
         coords: [41.2074, -74.6074],
         img: "6326.png",
         summary: "25¢ Gumball Flavor Trail · 50¢ Family Drops · 25¢ Parent Drops",
+        buildingStory: "Steps uphill from the tavern in an older Main Street brick-and-timber storefront, The Sussex Saloon pairs its 7-table billiard room and grill hangout with classic wall signs, local memorabilia, and long-standing neighborhood character.",
+        fountainNote: "Right along the central Main Street stone-fountain stretch—easy to pair a rack of pool and a 25¢ Barstool Spin Trivia or 50¢ family capsule with a walk past town's stone fountains.",
         mapsUrl: "https://www.google.com/maps/search/?api=1&query=The+Sussex+Saloon+15-17+Main+St+Sussex+NJ+07461"
       },
       {
@@ -834,9 +904,13 @@
         name: "Bearded Barber Co.",
         address: "Main St, Sussex, NJ 07461",
         zone: "Main St Walk",
+        vibeClass: "vibe-barber",
+        vibeTag: "Classic Main Street Barbershop Ritual",
         coords: [41.2082, -74.6075],
         img: "6303.png",
         summary: "25¢ Gumball Flavor Trail · 50¢ Barn Buddy & Critter Quests",
+        buildingStory: "Anchored mid-block along Sussex Borough's historic Main Street row, Bearded Barber Co. blends classic barber-chair craft with vintage shop details and friendly small-town conversation.",
+        fountainNote: "Mid-way along the Main Street fountain walk—ideal for a post-cut 25¢ Gumball Flavor Trail pull or 50¢ Pocket Change Critter Quest capsule while strolling between Sussex's stone fountains.",
         mapsUrl: "https://www.google.com/maps/search/?api=1&query=Bearded+Barber+Co+Main+St+Sussex+NJ+07461"
       },
       {
@@ -845,9 +919,13 @@
         name: "Lorenzo's Pizzeria & Restaurant",
         address: "67 Main St, Sussex, NJ 07461",
         zone: "Main St Walk",
+        vibeClass: "vibe-pizzeria",
+        vibeTag: "Long-Standing Family Dining Room & Pizzeria",
         coords: [41.2108, -74.6082],
         img: "6312.png",
         summary: "25¢ Gumball Flavor Trail · 50¢ Miniature Food & Dining + Capsules",
+        buildingStory: "A long-standing Main Street anchor housed in an older Sussex Borough storefront, Lorenzo's dining room features framed local history, classic checkered tables, and decades of neighborhood family dinners.",
+        fountainNote: "Anchors the upper Main Street end of the stone-fountain walk—families can spin 50¢ Miniature Food & Dining capsules or 25¢ dye-free gumballs while waiting on hot pies.",
         mapsUrl: "https://www.google.com/maps/search/?api=1&query=Lorenzo%27s+Pizzeria+%26+Restaurant+67+Main+St+Sussex+NJ+07461"
       },
       {
@@ -856,9 +934,13 @@
         name: "Lukoil",
         address: "721 NJ-23, Wantage, NJ 07461",
         zone: "NJ-23 Wantage",
+        vibeClass: "vibe-road",
+        vibeTag: "NJ-23 Wantage Corridor Quick-Stop",
         coords: [41.2145, -74.6052],
         img: "6318.png",
         summary: "25¢ Gumball Flavor Trail · 50¢ Capsules · 25¢ Fortune Mint & Icebreakers",
+        buildingStory: "Connecting Sussex Borough's historic Main Street corridor out onto Route 23 in Wantage, Lukoil serves local commuters, farm-country families, and weekend travelers heading through the Skylands.",
+        fountainNote: "Just minutes north of Sussex Borough's Main Street stone fountains—grab a 25¢ Fortune Mint & Icebreaker or 50¢ capsule before hitting NJ-23.",
         mapsUrl: "https://www.google.com/maps/search/?api=1&query=Lukoil+721+NJ-23+Wantage+NJ+07461"
       },
       {
@@ -867,21 +949,25 @@
         name: "Suds City",
         address: "70 E Main St, Sussex, NJ 07461",
         zone: "East Main St",
+        vibeClass: "vibe-laundry",
+        vibeTag: "East Main Street Wash & Spin Stop",
         coords: [41.2116, -74.6059],
         img: "6333.png",
         summary: "25¢ Gumball Flavor Trail · 50¢ Critter Quests & Sticker Drops",
+        buildingStory: "Located just off the Main Street intersection on East Main Street, Suds City gives neighborhood families and locals an easy, welcoming stop while running weekly errands.",
+        fountainNote: "Steps from the Main Street stone fountains and borough walk—keep spare quarters handy for 50¢ Sticker Drops, Critter Quests, and 25¢ dye-free gumballs during wash cycles.",
         mapsUrl: "https://www.google.com/maps/search/?api=1&query=Suds+City+70+E+Main+St+Sussex+NJ+07461"
       }
     ];
 
     const COLLECTIONS = [
-      { audience: "spinners", price: "25¢ Gumball", cls: "", title: "Gumball Flavor Trail", desc: "Dye-free/holistic gumballs with occasional fruit, veggie, or sour drop or rare item." },
-      { audience: "spinners", price: "50¢ Capsule", cls: "", title: "Barn Buddy Spins (Farm Animal Collection)", desc: "Barnyard buddies + rare chases in 50¢ capsules." },
-      { audience: "spinners", price: "50¢ Capsule", cls: "", title: "Miniature Food & Dining", desc: "Mini food & dining collectibles in 50¢ capsules." },
-      { audience: "spinners", price: "50¢ Capsule", cls: "", title: "Pocket Change Critter Quests", desc: "Fun pocket-sized critters in 50¢ capsules." },
-      { audience: "family", price: "50¢ Capsule", cls: "family-card", title: "Spin4 Merch Drops", desc: "Spinning merch drops made for the whole family (merch still being added)." },
+      { audience: "kids", price: "25¢ Gumball", cls: "", title: "Gumball Flavor Trail", desc: "Dye-free/holistic gumballs with occasional fruit, veggie, or sour drop or rare item." },
+      { audience: "kids", price: "50¢ Capsule", cls: "", title: "Barn Buddy Spins (Farm Animal Collection)", desc: "Barnyard buddies + rare chases in 50¢ capsules." },
+      { audience: "kids", price: "50¢ Capsule", cls: "", title: "Miniature Food & Dining", desc: "Mini food & dining collectibles in 50¢ capsules." },
+      { audience: "kids", price: "50¢ Capsule", cls: "", title: "Pocket Change Critter Quests", desc: "Fun pocket-sized critters in 50¢ capsules." },
+      { audience: "family", price: "50¢ Capsule", cls: "family-card", title: "Spin4 Merch Drops", desc: "Spinning merch drops made for kids to the whole family (merch still being added)." },
       { audience: "family", price: "50¢ Capsule", cls: "family-card", title: "Mystery Drops", desc: "Surprise 50¢ capsules with chase pulls everyone can trade." },
-      { audience: "family", price: "50¢ Capsule", cls: "family-card", title: "Sticker Drops", desc: "Collectible stickers in 50¢ capsules for the whole family." },
+      { audience: "family", price: "50¢ Capsule", cls: "family-card", title: "Sticker Drops", desc: "Collectible stickers in 50¢ capsules for kids, teens, and parents." },
       { audience: "parents", price: "25¢ Spin", cls: "parent-card", title: "Barstool Spin Trivia", desc: "Quick trivia & icebreakers for 25¢ per spin." },
       { audience: "parents", price: "25¢ Spin", cls: "parent-card", title: "Fortune Mint & Icebreakers", desc: "Mints & conversation starters for 25¢ per spin." }
     ];
@@ -978,7 +1064,7 @@
         <div style="margin-bottom:12px;">
           <a class="btn ghost sm" href="?">← Back to All Stops</a>
         </div>
-        <article class="guide-card guide-hero">
+        <article class="guide-card guide-hero ${stop.vibeClass}">
           <img
             class="guide-img"
             src="${stop.img}"
@@ -986,13 +1072,27 @@
             onerror="this.src='https://placehold.co/900x360/27211d/f5b727?text=${encodeURIComponent(stop.name)}'"
           />
           <div class="guide-body">
-            <span class="eyebrow">Stop #${stop.num} · ${stop.zone} · Sussex Spin Co. by Amelia's Amusements</span>
+            <span class="guide-badge">${stop.vibeTag}</span>
+            <span class="eyebrow" style="display:block;">Stop #${stop.num} · ${stop.zone} · Sussex Spin Co. by Amelia's Amusements</span>
             <h1>${stop.name}</h1>
-            <div class="stop-addr" style="margin-bottom:8px;">${stop.address}</div>
-            <p style="margin:0 0 16px;color:#d5c9b8;">${stop.summary}</p>
+            <div class="stop-addr" style="margin-bottom:10px;">${stop.address}</div>
+            <p style="margin:0 0 14px;color:#f5b727;font-size:14px;"><strong>Stand Lineup:</strong> ${stop.summary}</p>
+
+            <div class="guide-grid">
+              <div class="guide-box">
+                <h3>Building Story &amp; Local Memorabilia</h3>
+                <p>${stop.buildingStory}</p>
+              </div>
+              <div class="guide-box fountain-box">
+                <h3>Stone Fountains &amp; Town Walk</h3>
+                <p>${stop.fountainNote}</p>
+              </div>
+            </div>
+
             <div class="btn-row">
               <a class="btn sm" href="${stop.mapsUrl}" target="_blank" rel="noopener">Google Maps ↗</a>
-              <a class="btn ghost sm" href="?guide=${nextStop.id}">Next: #${nextStop.num} ${nextStop.name} →</a>
+              <a class="btn pine sm" href="?stop=${stop.id}">View Pin on Route Map</a>
+              <a class="btn ghost sm" href="?guide=${nextStop.id}">Next Stop: #${nextStop.num} ${nextStop.name} →</a>
             </div>
           </div>
         </article>
@@ -1025,7 +1125,7 @@
         addrBar.innerHTML = `
           <div class="map-addr-info">
             <strong>STOP #${stop.num} · ${stop.name.toUpperCase()} (${stop.zone})</strong>
-            <span>${stop.address}</span>
+            <span>${stop.address} · <em>${stop.vibeTag}</em></span>
             <small>${stop.summary}</small>
           </div>
           <div class="btn-row">
@@ -1066,7 +1166,7 @@
         const marker = L.marker(stop.coords, { icon })
           .addTo(map)
           .bindPopup(`
-            <div style="color:#14110f;min-width:190px;">
+            <div style="color:#14110f;min-width:195px;">
               <strong>#${stop.num} ${stop.name}</strong><br/>
               <span style="font-family:'DM Mono',monospace;font-size:11px;">${stop.address}</span><br/>
               <small style="display:block;margin:4px 0;">${stop.summary}</small>
@@ -1133,23 +1233,12 @@
 
     const modal = document.getElementById("preview-modal");
     const frame = document.getElementById("preview-frame");
-    const buildPreviewHtml = () => {
-      const clone = document.documentElement.cloneNode(true);
-      clone.querySelector("#preview-modal")?.remove();
-      return "<!DOCTYPE html>\n" + clone.outerHTML;
-    };
     const openPreview = () => {
-      frame.srcdoc = buildPreviewHtml();
+      frame.srcdoc = document.documentElement.outerHTML;
       modal.classList.add("open");
     };
     document.getElementById("preview-open-btn").addEventListener("click", openPreview);
     document.getElementById("mobile-preview-btn").addEventListener("click", openPreview);
-    document.getElementById("preview-tab-btn").addEventListener("click", () => {
-      const blob = new Blob([buildPreviewHtml()], { type: "text/html" });
-      const url = URL.createObjectURL(blob);
-      window.open(url, "_blank", "noopener");
-      setTimeout(() => URL.revokeObjectURL(url), 10000);
-    });
     document.getElementById("preview-close-btn").addEventListener("click", () => {
       modal.classList.remove("open");
     });
