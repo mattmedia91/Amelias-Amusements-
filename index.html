@@ -57,7 +57,7 @@
       --line: #4a3c31;
     }
 
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; background: var(--bg); }
     body {
       margin: 0;
@@ -70,7 +70,7 @@
     h1, h2, h3, .btn, .pill-btn, .check-pill, .marquee-track span, .map-chip {
       font-family: "Bricolage Grotesque", sans-serif;
     }
-    .mono, .eyebrow, .price-tag, .stop-addr, footer, .map-addr-bar, .guide-badge {
+    .mono, .eyebrow, .price-tag, .stop-addr, footer, .map-addr-bar, .guide-badge, .soft-tag {
       font-family: "DM Mono", monospace;
     }
     a { color: var(--amber); }
@@ -81,6 +81,32 @@
       background-size: 17px 17px;
     }
     .wrap { max-width: 1120px; margin: 0 auto; padding: 0 18px; }
+
+    /* Soft Spring Preview Banner */
+    .soft-banner {
+      margin-top: 16px;
+      padding: 11px 16px;
+      background: rgba(245, 183, 39, 0.08);
+      border: 1px solid rgba(245, 183, 39, 0.28);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      font-size: 13px;
+      color: #e6dac8;
+    }
+    .soft-tag {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--amber);
+      background: rgba(245, 183, 39, 0.14);
+      border: 1px solid rgba(245, 183, 39, 0.3);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
 
     /* Sticky Header & Marquee */
     .header {
@@ -192,7 +218,7 @@
       grid-template-columns: 1.12fr 0.88fr;
       align-items: center;
       gap: 32px;
-      padding: 34px 0 28px;
+      padding: 26px 0 28px;
       border-bottom: 1px solid var(--line);
     }
     .eyebrow {
@@ -287,7 +313,7 @@
     /* Banners & Sections */
     .banner {
       display: none;
-      margin-top: 16px;
+      margin-top: 14px;
       padding: 14px 16px;
       background: #2b2116;
       border: 2px solid var(--amber);
@@ -542,7 +568,7 @@
     .btn-row { display: flex; flex-wrap: wrap; gap: 7px; }
 
     /* Distinct Vibe-Tailored Landing Guide View (?guide=) */
-    .guide-panel { display: none; padding: 24px 0 36px; }
+    .guide-panel { display: none; padding: 20px 0 36px; }
     .guide-panel.active { display: block; }
     .guide-card {
       background: var(--surface);
@@ -734,6 +760,11 @@
     </header>
 
     <div class="wrap">
+      <div class="soft-banner" role="note" aria-label="Spring Preview Notice">
+        <span class="soft-tag">Spring Preview</span>
+        <span>Building &amp; proposing this community route for spring—listed businesses are not yet affiliated with or sponsoring Sussex Spin Co., and public map links are shown to preview the route.</span>
+      </div>
+
       <!-- Dedicated Business Landing View (?guide=id) -->
       <div id="guide-panel" class="guide-panel"></div>
 
@@ -860,7 +891,7 @@
 
     <footer>
       <div class="wrap">
-        Sussex Spin Co. by Amelia's Amusements · Sussex, Wantage &amp; East Main, NJ · 25¢ Gumballs &amp; Parent Spins · 50¢ Capsules
+        Sussex Spin Co. by Amelia's Amusements · Sussex, Wantage &amp; East Main, NJ · 25¢ Gumballs &amp; Parent Spins · 50¢ Capsules · Spring Preview (Businesses Not Yet Affiliated)
       </div>
     </footer>
   </div>
