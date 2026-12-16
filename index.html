@@ -65,10 +65,10 @@
       -webkit-font-smoothing: antialiased;
       line-height: 1.5;
     }
-    h1, h2, h3, .btn, .pill-btn, .check-pill, .marquee-track span {
+    h1, h2, h3, .btn, .pill-btn, .check-pill, .marquee-track span, .map-chip {
       font-family: "Bricolage Grotesque", sans-serif;
     }
-    .mono, .eyebrow, .price-tag, .stop-addr, footer {
+    .mono, .eyebrow, .price-tag, .stop-addr, footer, .map-addr-bar {
       font-family: "DM Mono", monospace;
     }
     a { color: var(--amber); }
@@ -155,8 +155,8 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      min-height: 48px;
-      padding: 10px 16px;
+      min-height: 44px;
+      padding: 8px 14px;
       color: var(--bg);
       background: var(--amber);
       border: 1px solid var(--amber);
@@ -182,7 +182,7 @@
       border-color: #4f9b70;
       box-shadow: 3px 3px 0 #0d0b0a;
     }
-    .btn.sm { min-height: 48px; padding: 8px 13px; font-size: 11px; }
+    .btn.sm { min-height: 40px; padding: 7px 12px; font-size: 11px; }
 
     /* Hero + Vintage Cabinet */
     .hero {
@@ -314,12 +314,35 @@
     }
     .sec-sub { color: var(--muted); font-size: 12px; }
 
-    /* Map */
+    /* Upgraded Map Box */
     .map-box {
-      padding: 10px;
+      padding: 12px;
       background: var(--surface);
       border: 1px solid var(--amber);
       box-shadow: 8px 8px 0 #0d0b0a;
+    }
+    .map-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    .map-chip {
+      background: var(--alt);
+      color: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .map-chip:hover { border-color: var(--amber); color: var(--amber); }
+    .map-chip.active {
+      background: var(--amber);
+      color: var(--bg);
+      border-color: var(--amber);
+      font-weight: 800;
     }
     #sussex-map { height: 340px; width: 100%; background: var(--alt); }
     .leaflet-tile-pane { filter: grayscale(0.85) invert(0.92) sepia(0.32) brightness(0.65) contrast(1.35) hue-rotate(345deg); }
@@ -340,6 +363,22 @@
     }
     .pin span { transform: rotate(45deg); }
 
+    .map-addr-bar {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: var(--alt);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+    }
+    .map-addr-info strong { color: var(--amber); }
+    .map-addr-info span { color: var(--cream); display: block; margin-top: 2px; }
+    .map-addr-info small { color: var(--muted); display: block; margin-top: 2px; }
+
     /* Collections Tabs & Grid */
     .filter-row {
       display: flex;
@@ -348,7 +387,7 @@
       margin-bottom: 14px;
     }
     .pill-btn {
-      min-height: 48px;
+      min-height: 44px;
       padding: 8px 16px;
       background: var(--surface);
       color: var(--muted);
@@ -429,7 +468,7 @@
       gap: 7px;
     }
     .check-pill {
-      min-height: 48px;
+      min-height: 44px;
       padding: 6px 11px;
       background: var(--alt);
       color: var(--muted);
@@ -664,14 +703,16 @@
           </div>
         </section>
 
-        <!-- 1. Interactive Route Map -->
+        <!-- 1. Upgraded Interactive Route Map -->
         <section id="route-map-sec">
           <div class="sec-head">
             <h2>Route Map</h2>
-            <span class="sec-sub">6 stops across Sussex, Wantage &amp; East Main</span>
+            <span class="sec-sub">6 stops with addresses &amp; Google Maps links across Sussex, Wantage &amp; East Main</span>
           </div>
           <div class="map-box">
+            <div class="map-toolbar" id="map-stop-toolbar" role="group" aria-label="Jump to stop address on map"></div>
             <div id="sussex-map"></div>
+            <div class="map-addr-bar" id="map-selected-bar" aria-live="polite"></div>
           </div>
         </section>
 
@@ -760,6 +801,7 @@
         num: "1",
         name: "Early American Tavern",
         address: "9 Main St, Sussex, NJ 07461",
+        zone: "Main St Walk",
         coords: [41.2068, -74.6075],
         img: "6305.png",
         summary: "25¢ Gumball Flavor Trail · 50¢ Barn Buddy Spins · 25¢ Parent Drops",
@@ -770,6 +812,7 @@
         num: "2",
         name: "The Sussex Saloon",
         address: "15-17 Main St, Sussex, NJ 07461",
+        zone: "Main St Walk",
         coords: [41.2074, -74.6074],
         img: "6326.png",
         summary: "25¢ Gumball Flavor Trail · 50¢ Older Kids Drops · 25¢ Parent Drops",
@@ -780,6 +823,7 @@
         num: "3",
         name: "Bearded Barber Co.",
         address: "Main St, Sussex, NJ 07461",
+        zone: "Main St Walk",
         coords: [41.2082, -74.6075],
         img: "6303.png",
         summary: "25¢ Gumball Flavor Trail · 50¢ Barn Buddy & Critter Quests",
@@ -790,6 +834,7 @@
         num: "4",
         name: "Lorenzo's Pizzeria & Restaurant",
         address: "67 Main St, Sussex, NJ 07461",
+        zone: "Main St Walk",
         coords: [41.2108, -74.6082],
         img: "6312.png",
         summary: "25¢ Gumball Flavor Trail · 50¢ Miniature Food & Dining + Capsules",
@@ -800,6 +845,7 @@
         num: "5",
         name: "Lukoil",
         address: "721 NJ-23, Wantage, NJ 07461",
+        zone: "NJ-23 Wantage",
         coords: [41.2145, -74.6052],
         img: "6318.png",
         summary: "25¢ Gumball Flavor Trail · 50¢ Capsules · 25¢ Fortune Mint & Icebreakers",
@@ -810,6 +856,7 @@
         num: "6",
         name: "Suds City",
         address: "70 E Main St, Sussex, NJ 07461",
+        zone: "East Main St",
         coords: [41.2116, -74.6059],
         img: "6333.png",
         summary: "25¢ Gumball Flavor Trail · 50¢ Critter Quests & Sticker Drops",
@@ -929,7 +976,7 @@
             onerror="this.src='https://placehold.co/900x360/27211d/f5b727?text=${encodeURIComponent(stop.name)}'"
           />
           <div class="guide-body">
-            <span class="eyebrow">Stop #${stop.num} · Amelia's Amusements</span>
+            <span class="eyebrow">Stop #${stop.num} · ${stop.zone} · Amelia's Amusements</span>
             <h1>${stop.name}</h1>
             <div class="stop-addr" style="margin-bottom:8px;">${stop.address}</div>
             <p style="margin:0 0 16px;color:#d5c9b8;">${stop.summary}</p>
@@ -952,11 +999,53 @@
       }).addTo(map);
 
       const stopsGrid = document.getElementById("stops-list");
+      const toolbar = document.getElementById("map-stop-toolbar");
+      const addrBar = document.getElementById("map-selected-bar");
       const pathCoords = [];
       const markers = {};
+      const chips = {};
+
+      function selectMapStop(stop, fly = true) {
+        Object.values(chips).forEach(c => c.classList.remove("active"));
+        if (chips[stop.id]) chips[stop.id].classList.add("active");
+
+        if (fly) map.flyTo(stop.coords, 16, { duration: 0.45 });
+        if (markers[stop.id]) markers[stop.id].openPopup();
+
+        addrBar.innerHTML = `
+          <div class="map-addr-info">
+            <strong>STOP #${stop.num} · ${stop.name.toUpperCase()} (${stop.zone})</strong>
+            <span>${stop.address}</span>
+            <small>${stop.summary}</small>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn ghost sm" id="copy-map-addr">Copy Address</button>
+            <a class="btn ghost sm" href="?guide=${stop.id}">Landing Page</a>
+            <a class="btn sm" href="${stop.mapsUrl}" target="_blank" rel="noopener">Google Maps ↗</a>
+          </div>
+        `;
+
+        const copyBtn = document.getElementById("copy-map-addr");
+        if (copyBtn) {
+          copyBtn.addEventListener("click", () => {
+            navigator.clipboard?.writeText(stop.address).catch(() => {});
+            copyBtn.textContent = "Copied!";
+            setTimeout(() => { copyBtn.textContent = "Copy Address"; }, 1400);
+          });
+        }
+      }
 
       STOPS.forEach(stop => {
         pathCoords.push(stop.coords);
+
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "map-chip";
+        chip.textContent = `#${stop.num} ${stop.name} · ${stop.address.split(",")[0]}`;
+        chip.addEventListener("click", () => selectMapStop(stop, true));
+        toolbar.appendChild(chip);
+        chips[stop.id] = chip;
+
         const icon = L.divIcon({
           className: "",
           html: `<div class="pin"><span>${stop.num}</span></div>`,
@@ -967,20 +1056,22 @@
         const marker = L.marker(stop.coords, { icon })
           .addTo(map)
           .bindPopup(`
-            <div style="color:#14110f;">
+            <div style="color:#14110f;min-width:190px;">
               <strong>#${stop.num} ${stop.name}</strong><br/>
-              <small>${stop.address}</small><br/>
+              <span style="font-family:'DM Mono',monospace;font-size:11px;">${stop.address}</span><br/>
+              <small style="display:block;margin:4px 0;">${stop.summary}</small>
               <a href="?guide=${stop.id}" style="color:#8f2920;font-weight:700;">Landing Page</a> ·
               <a href="${stop.mapsUrl}" target="_blank" rel="noopener" style="color:#8f2920;font-weight:700;">Google Maps ↗</a>
             </div>
           `);
+        marker.on("click", () => selectMapStop(stop, false));
         markers[stop.id] = marker;
 
         const card = document.createElement("article");
         card.className = "stop-card";
         card.innerHTML = `
           <div class="stop-img-wrap">
-            <span class="stop-num-badge">Stop #${stop.num}</span>
+            <span class="stop-num-badge">Stop #${stop.num} · ${stop.zone}</span>
             <img
               src="${stop.img}"
               alt="${stop.name}"
@@ -1002,8 +1093,7 @@
         `;
         card.querySelector(".focus-pin").addEventListener("click", () => {
           document.getElementById("route-map-sec").scrollIntoView({ behavior: "smooth" });
-          map.flyTo(stop.coords, 16, { duration: 0.5 });
-          marker.openPopup();
+          selectMapStop(stop, true);
         });
         stopsGrid.appendChild(card);
       });
@@ -1011,24 +1101,23 @@
       L.polyline(pathCoords, { color: "#f5b727", weight: 3, dashArray: "7, 10" }).addTo(map);
       map.fitBounds(L.latLngBounds(pathCoords).pad(0.15));
 
-      if (stopId) {
-        const matched = STOPS.find(s => s.id === stopId);
-        if (matched) {
-          const banner = document.getElementById("qr-stop-banner");
-          banner.classList.add("show");
-          banner.innerHTML = `
-            <div>
-              <strong>Stop #${matched.num}: ${matched.name}</strong>
-              <div style="font-size:12px;color:var(--muted);">${matched.summary}</div>
-            </div>
-            <div class="btn-row">
-              <a class="btn sm" href="?guide=${matched.id}">Landing Page</a>
-              <a class="btn ghost sm" href="${matched.mapsUrl}" target="_blank" rel="noopener">Google Maps ↗</a>
-            </div>
-          `;
-          map.setView(matched.coords, 16);
-          markers[matched.id].openPopup();
-        }
+      const matched = stopId ? STOPS.find(s => s.id === stopId) : null;
+      if (matched) {
+        const banner = document.getElementById("qr-stop-banner");
+        banner.classList.add("show");
+        banner.innerHTML = `
+          <div>
+            <strong>Stop #${matched.num}: ${matched.name}</strong> — <span class="mono" style="font-size:11px;color:var(--amber);">${matched.address}</span>
+            <div style="font-size:12px;color:var(--muted);">${matched.summary}</div>
+          </div>
+          <div class="btn-row">
+            <a class="btn sm" href="?guide=${matched.id}">Landing Page</a>
+            <a class="btn ghost sm" href="${matched.mapsUrl}" target="_blank" rel="noopener">Google Maps ↗</a>
+          </div>
+        `;
+        selectMapStop(matched, true);
+      } else {
+        selectMapStop(STOPS[0], false);
       }
     }
 
